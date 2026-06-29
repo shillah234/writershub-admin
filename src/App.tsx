@@ -5,6 +5,10 @@ import { AuthProvider, useAuth } from './contexts/AuthContext';
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
 import Users from './pages/Users';
+import Tasks from './pages/Tasks';
+import Withdrawals from './pages/Withdrawals';
+import Announcements from './pages/Announcements';
+import SettingsPage from './pages/Settings';
 import Layout from './components/Layout';
 
 const theme = createTheme({
@@ -32,18 +36,10 @@ function AppContent() {
             <Routes>
                 <Route path="/" element={<Dashboard />} />
                 <Route path="/users" element={<Users />} />
-                <Route path="/tasks" element={
-                    <Box sx={{ p: 3 }}>
-                        <Typography variant="h4">Tasks Management</Typography>
-                        <Typography variant="body2" color="text.secondary">Coming soon...</Typography>
-                    </Box>
-                } />
-                <Route path="/withdrawals" element={
-                    <Box sx={{ p: 3 }}>
-                        <Typography variant="h4">Withdrawals Management</Typography>
-                        <Typography variant="body2" color="text.secondary">Coming soon...</Typography>
-                    </Box>
-                } />
+                <Route path="/tasks" element={<Tasks />} />
+                <Route path="/withdrawals" element={<Withdrawals />} />
+                <Route path="/announcements" element={<Announcements />} />
+                <Route path="/settings" element={<SettingsPage />} />
                 <Route path="*" element={<Navigate to="/" />} />
             </Routes>
         </Layout>

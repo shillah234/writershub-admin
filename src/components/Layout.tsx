@@ -2,7 +2,10 @@ import React from 'react';
 import { Box, AppBar, Toolbar, Typography, Button, Drawer, List, ListItem, ListItemIcon, ListItemText } from '@mui/material';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../contexts/AuthContext';
-import { Dashboard, Assignment, People, Paid, Logout } from '@mui/icons-material';
+import { 
+    Dashboard, Assignment, People, Paid, Announcement, 
+    Settings, Logout 
+} from '@mui/icons-material';
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -18,10 +21,11 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
         { text: 'Users', icon: <People />, path: '/users' },
         { text: 'Tasks', icon: <Assignment />, path: '/tasks' },
         { text: 'Withdrawals', icon: <Paid />, path: '/withdrawals' },
+        { text: 'Announcements', icon: <Announcement />, path: '/announcements' },
+        { text: 'Settings', icon: <Settings />, path: '/settings' },
     ];
 
     const handleNavigate = (path: string) => {
-        console.log("🔗 Navigating to:", path);
         navigate(path);
     };
 
